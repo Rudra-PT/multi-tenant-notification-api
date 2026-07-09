@@ -1,0 +1,11 @@
+# Environments
+.venv/
+venv/
+
+# Database
+*.db
+*.sqlite3
+
+# Python Cache & IDEs
+__pycache__/
+.vscode/
