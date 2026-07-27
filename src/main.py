@@ -25,6 +25,7 @@ app = FastAPI(title="Multi-Tenant Notification API", lifespan=lifespan)
 origins = [
     "http://localhost:5173",
     "http://localhost:3000",
+    "https://multi-tenant-notification-api.vercel.app",
 ]
 
 app.add_middleware(
