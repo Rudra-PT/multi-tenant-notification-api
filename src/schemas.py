@@ -1,5 +1,5 @@
-from pydantic import BaseModel
 from datetime import datetime
+from pydantic import BaseModel, ConfigDict
 
 
 class NotificationCreate(BaseModel):
@@ -10,6 +10,9 @@ class NotificationCreate(BaseModel):
 
 
 class NotificationResponse(BaseModel):
+    # Enable ORM mode for Pydantic v2 inside the schema class
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
     tenantId: str
     userId: str | None
@@ -19,7 +22,3 @@ class NotificationResponse(BaseModel):
     read: bool
     createdAt: datetime
     readAt: datetime | None
-
-
-class config:
-    from_attributes = True
